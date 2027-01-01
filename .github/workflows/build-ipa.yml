@@ -11,8 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: List schemes (debug helper)
-        run: xcodebuild -list -project Reset.xcodeproj || true
+      - name: Generate Xcode project
+        run: |
+          which xcodegen || brew install xcodegen
+          xcodegen generate
 
       - name: Build iOS app
         run: |
